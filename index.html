@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>MateDivertida</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-200 flex justify-center items-center min-h-screen">
+
+<div class="w-[350px] bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-center p-6">
+    <h1 class="text-2xl font-bold">MateDivertida ✨</h1>
+    <p class="text-sm opacity-90">Aprende con Inteligencia Artificial ✨</p>
+  </div>
+
+  <!-- SCORE -->
+  <div class="flex justify-between px-6 py-4 bg-gray-100">
+    <div class="bg-white px-4 py-2 rounded-xl shadow text-center">
+      🏅 <span id="score" class="font-bold">0</span>
+    </div>
+    <div class="bg-white px-4 py-2 rounded-xl shadow text-orange-500 font-bold">
+      ⭐ Racha: <span id="streak">0</span>
+    </div>
+  </div>
+
+  <!-- OPERACIONES -->
+  <div class="flex justify-around px-4 py-6">
+    <button onclick="setOperation('suma', this)" class="op-btn bg-indigo-600 text-white px-5 py-4 rounded-2xl shadow-lg">+<br>SUM</button>
+    <button onclick="setOperation('resta', this)" class="op-btn bg-white text-gray-400 px-5 py-4 rounded-2xl shadow">-<br>RES</button>
+    <button onclick="setOperation('multiplicacion', this)" class="op-btn bg-white text-gray-400 px-5 py-4 rounded-2xl shadow">×<br>MUL</button>
+    <button onclick="setOperation('division', this)" class="op-btn bg-white text-gray-400 px-5 py-4 rounded-2xl shadow">÷<br>DIV</button>
+  </div>
+
+  <!-- CARD -->
+  <div class="bg-gray-100 mx-4 mb-6 rounded-3xl p-6 text-center shadow-inner">
+
+    <!-- OPERACION -->
+    <div class="text-5xl font-bold text-gray-700 mb-6">
+      <span id="num1">0</span>
+      <span id="symbol" class="text-indigo-500"> + </span>
+      <span id="num2">0</span>
+    </div>
+
+    <!-- INPUT -->
+    <input 
+      id="answer"
+      type="number" 
+      placeholder="?"
+      class="w-full text-center text-4xl p-4 rounded-2xl border-4 border-indigo-300 focus:outline-none mb-6"
+    >
+
+    <!-- BOTON -->
+    <button onclick="checkAnswer()"
+      class="w-full bg-gradient-to-r from-indigo-400 to-purple-400 text-white text-xl font-bold py-4 rounded-2xl shadow-lg hover:scale-105 transition">
+      ¡RESPONDER! ✨
+    </button>
+
+    <!-- MENSAJE -->
+    <p id="result" class="mt-4 font-bold"></p>
+
+  </div>
+
+</div>
+
+<script>
+let num1 = 0;
+let num2 = 0;
+let operation = "suma";
+let score = 0;
+let streak = 0;
+
+function generateNumbers() {
+  switch (operation) {
+    case 'suma':
+      num1 = Math.floor(Math.random() * 20) + 1;
+      num2 = Math.floor(Math.random() * 20) + 1;
+      document.getElementById("symbol").innerText = "+";
+      break;
+
+    case 'resta':
+      num1 = Math.floor(Math.random() * 20) + 5;
+      num2 = Math.floor(Math.random() * num1);
+      document.getElementById("symbol").innerText = "-";
+      break;
+
+    case 'multiplicacion':
+      num1 = Math.floor(Math.random() * 10) + 1;
+      num2 = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("symbol").innerText = "×";
+      break;
+
+    case 'division':
+      num2 = Math.floor(Math.random() * 10) + 1;
+      num1 = num2 * (Math.floor(Math.random() * 10) + 1);
+      document.getElementById("symbol").innerText = "÷";
+      break;
+  }
+
+  document.getElementById("num1").innerText = num1;
+  document.getElementById("num2").innerText = num2;
+  document.getElementById("answer").value = "";
+}
+
+function setOperation(op, btn) {
+  operation = op;
+
+  // Reset botones
+  document.querySelectorAll(".op-btn").forEach(b => {
+    b.classList.remove("bg-indigo-600", "text-white");
+    b.classList.add("bg-white", "text-gray-400");
+  });
+
+  // Activar seleccionado
+  btn.classList.remove("bg-white", "text-gray-400");
+  btn.classList.add("bg-indigo-600", "text-white");
+
+  generateNumbers();
+}
+
+function checkAnswer() {
+  const user = parseInt(document.getElementById("answer").value);
+  let correct;
+
+  switch (operation) {
+    case 'suma': correct = num1 + num2; break;
+    case 'resta': correct = num1 - num2; break;
+    case 'multiplicacion': correct = num1 * num2; break;
+    case 'division': correct = num1 / num2; break;
+  }
+
+  const result = document.getElementById("result");
+
+  if (user === correct) {
+    result.innerHTML = "✅ ¡Correcto!";
+    result.className = "text-green-500 font-bold mt-4";
+
+    score += 10;
+    streak += 1;
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("streak").innerText = streak;
+
+    setTimeout(generateNumbers, 1000);
+
+  } else {
+    result.innerHTML = "❌ Intenta otra vez";
+    result.className = "text-red-500 font-bold mt-4";
+
+    streak = 0;
+    document.getElementById("streak").innerText = streak;
+  }
+}
+
+// Inicial
+generateNumbers();
+</script>
+
+</body>
+</html>
